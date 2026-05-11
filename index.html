@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <title>Breast Cancer Prediction</title>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- Heading -->
+    <h1 class="text-center mb-4 text-primary">
+        Breast Cancer Prediction Model
+    </h1>
+
+    <!-- Main Image -->
+    <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='image.png') }}"
+             class="img-fluid rounded shadow"
+             alt="Breast Cancer Image"
+             width="400">
+    </div>
+
+    <!-- Form Card -->
+    <div class="card shadow p-4">
+
+        <form action="/predict" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label fw-bold">
+                    Enter Medical Feature
+                </label>
+
+                <input type="number"
+                       step="any"
+                       class="form-control"
+                       name="feature"
+                       placeholder="Enter numeric value"
+                       required>
+
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">
+                    Predict
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Result Section -->
+    {% if message %}
+
+        <!-- Cancerous Result -->
+        {% if message == "cancrous" %}
+
+        <div class="card mt-4 shadow border-danger"
+             style="width: 22rem; margin:auto;">
+
+            <img src="{{ url_for('static', filename='alert_imge.png') }}"
+                 class="card-img-top"
+                 alt="Cancer Alert">
+
+            <div class="card-body text-center">
+
+                <h3 class="card-title text-danger">
+                    Cancer Detected
+                </h3>
+
+                <p class="card-text">
+                    Warning! Cancer symptoms detected.
+                    Please consult a doctor immediately.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Safe Result -->
+        {% else %}
+
+        <div class="card mt-4 shadow border-success"
+             style="width: 22rem; margin:auto;">
+
+            <img src="{{ url_for('static', filename='okay_img.jpg') }}"
+                 class="card-img-top"
+                 alt="Safe">
+
+            <div class="card-body text-center">
+
+                <h3 class="card-title text-success">
+                    Safe
+                </h3>
+
+                <p class="card-text">
+                    Patient appears safe according to prediction.
+                </p>
+
+            </div>
+        </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
